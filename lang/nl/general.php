@@ -250,5 +250,6 @@ return [
     'collection_copies' => 'exemplaren',
     'collection_unique_cards_owned' => 'Unieke kaarten in mijn collectie',
     'collection_total_cards_owned' => 'Totaal aantal kaarten in mijn collectie',
+    'search_collection' => 'Zoek in je collectie',
 
 ];

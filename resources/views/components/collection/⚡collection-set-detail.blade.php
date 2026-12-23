@@ -212,7 +212,7 @@ new class extends Component
 
             @else
 
-                <div class="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
 
                     @foreach ($this->cards as $card)
 
@@ -238,7 +238,7 @@ new class extends Component
 
                             <div class="mt-2.5 space-y-2">
 
-                                <div class="min-w-0">
+                                <div class="min-w-0 mb-0">
 
                                     <p class="truncate text-xs font-semibold text-gray-900">
                                         {{ $card->displayName }}

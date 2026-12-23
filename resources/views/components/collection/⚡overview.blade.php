@@ -10,6 +10,8 @@ new class extends Component
 {
     public ?int $selectedSetId = null;
 
+    public string $cardSearch = '';
+
     #[On('open-set')]
     public function openSet(int $setId): void
     {
@@ -35,7 +37,10 @@ new class extends Component
             ->where('user_id', $userId)
             ->sum('quantity');
 
-        $totalCards = DB::table('pokemon_tcg_cards')->count();
+        $totalCards = DB::table('pokemon_tcg_cards')
+            ->join('pokemon_tcg_sets', 'pokemon_tcg_sets.id', '=', 'pokemon_tcg_cards.set_id')
+            ->where('pokemon_tcg_sets.is_collection_enabled', true)
+            ->count();
 
         $completeSets = PokemonTcgSet::query()
             ->withCount('cards')
@@ -106,7 +111,7 @@ new class extends Component
             ->where('pokemon_tcg_cards.api_rarity', '!=', '')
             ->select(
                 'pokemon_tcg_cards.api_rarity',
-                DB::raw('COUNT(DISTINCT pokemon_tcg_cards.id) as cards_count')
+                DB::raw('SUM(pokemon_tcg_user_collections.quantity) as cards_count')
             )
             ->groupBy('pokemon_tcg_cards.api_rarity')
             ->orderByRaw($rarityCase, $rarityBindings)
@@ -130,6 +135,9 @@ new class extends Component
         $userId = auth()->id();
 
         return PokemonTcgSeries::query()
+            ->whereHas('sets', function ($query) {
+                $query->where('is_collection_enabled', true);
+            })
             ->with([
                 'sets' => function ($query) use ($userId) {
                     $query
@@ -290,35 +298,86 @@ new class extends Component
 
     </div>
 
-    @foreach ($this->series as $series)
+    <div class="mb-8">
 
-        <div class="mb-8">
+        <input type="search"
+               wire:model.live.debounce.300ms="cardSearch"
+               placeholder="{{ __('general.search_collection') }}"
+               class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm transition-colors duration-200 focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] focus:outline-none"/>
 
-            <h2 class="mb-4 font-semibold text-gray-900">
-                {{ $series->displayName }}
-            </h2>
+    </div>
 
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <div
+        x-data="{ searching: @entangle('cardSearch').live }"
+        x-cloak
+    >
 
-                @foreach ($series->sets as $set)
+        <div x-show="searching.trim() === ''"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2">
 
-                    <livewire:collection.collection-set-cards
-                        :set-id="$set->id"
-                        :set-name="$set->displayName"
-                        :set-logo-url="$set->displayLogoUrl"
-                        :collection-cards-count="$set->collection_cards_count"
-                        :collection-quantity="$set->collection_quantity"
-                        :total-card-count="$set->api_card_count_total"
-                        :key="'collection-set-'.$set->id"
-                    />
+            @foreach ($this->series as $series)
 
-                @endforeach
+                <div class="mb-8">
 
-            </div>
+                    <h2 class="mb-4 font-semibold text-gray-900">
+                        {{ $series->displayName }}
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+
+                        @foreach ($series->sets as $set)
+
+                            <livewire:collection.collection-set-cards
+                                :set-id="$set->id"
+                                :set-name="$set->displayName"
+                                :set-logo-url="$set->displayLogoUrl"
+                                :collection-cards-count="$set->collection_cards_count"
+                                :collection-quantity="$set->collection_quantity"
+                                :total-card-count="$set->api_card_count_total"
+                                :key="'collection-set-'.$set->id"
+                            />
+
+                        @endforeach
+
+                    </div>
+
+                </div>
+
+            @endforeach
 
         </div>
 
-    @endforeach
+        <div x-show="searching.trim() !== ''"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2">
+
+            @if (mb_strlen(trim($cardSearch)) < 2)
+
+                <p class="text-sm text-gray-500">
+                    {{ __('general.collection_search_minimum') }}
+                </p>
+
+            @else
+
+                <livewire:collection.collection-card-search
+                    :search="$cardSearch"
+                    :key="'collection-card-search'"
+                />
+
+            @endif
+
+        </div>
+
+    </div>
 
     <div x-data="{ open: @entangle('selectedSetId') }"
          @keydown.escape.window="$wire.closeSet()">

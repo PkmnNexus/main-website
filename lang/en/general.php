@@ -248,5 +248,5 @@ return [
     'collection_copies' => 'copies',
     'collection_unique_cards_owned' => 'Unique cards in my collection',
     'collection_total_cards_owned' => 'Total cards in my collection',
-    
+    'search_collection' => 'Search collection',
 ];

@@ -84,6 +84,21 @@
 
             </li>
 
+            <li>
+
+                <a href="{{ route($collectionAddRoute) }}"
+                @class([
+                    'flex items-center w-full rounded-sm px-4 py-2 transition-colors duration-200',
+                    'bg-gradient text-white' => request()->routeIs('account.collection.add', 'account.collection.add.nl'),
+                    'text-[var(--color-secondary)] hover:text-[var(--color-primary)]' => ! request()->routeIs('account.collection.add', 'account.collection.add.nl'),
+                ])>
+
+                    {{ __('general.add_to_collection') }}
+
+                </a>
+
+            </li>
+
         @endif
 
         <li class="border-t border-gray-200 w-full my-2"></li>
