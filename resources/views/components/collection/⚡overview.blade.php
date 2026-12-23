@@ -173,11 +173,11 @@ new class extends Component
         <div class="rounded-lg border border-gray-200 bg-white p-4">
 
             <p class="text-sm text-gray-500">
-                {{ __('general.collection_total_cards') }}
+                {{ __('general.collection_unique_cards_owned') }}
             </p>
 
             <p class="mt-2 text-2xl font-bold tabular-nums text-gray-900">
-                {{ number_format($this->stats['total_cards']) }}
+                {{ number_format($this->stats['unique_cards']) }}
             </p>
 
         </div>
@@ -185,11 +185,11 @@ new class extends Component
         <div class="rounded-lg border border-gray-200 bg-white p-4">
 
             <p class="text-sm text-gray-500">
-                {{ __('general.collection_cards_owned') }}
+                {{ __('general.collection_total_cards_owned') }}
             </p>
 
             <p class="mt-2 text-2xl font-bold tabular-nums text-gray-900">
-                {{ number_format($this->stats['unique_cards']) }}
+                {{ number_format($this->stats['total_quantity']) }}
             </p>
 
         </div>
