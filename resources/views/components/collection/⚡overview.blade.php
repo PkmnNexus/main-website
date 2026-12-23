@@ -279,7 +279,7 @@ new class extends Component
                         </p>
 
                         <p class="text-xs text-gray-500">
-                            {{ __('general.collection_rarity_cards') }}
+                            {{ __('general.collection_total_cards') }}
                         </p>
 
                     </div>
