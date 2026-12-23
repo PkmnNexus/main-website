@@ -93,6 +93,18 @@ class PageForm
                     ->schema([
                         Section::make(__('admin.content'))
                             ->schema([
+                                TextInput::make('key')
+                                    ->label(__('admin.key'))
+                                    ->required()
+                                    ->maxLength(255)
+                                    ->unique(ignoreRecord: true),
+
+                                TextInput::make('page')
+                                    ->label(__('admin.page'))
+                                    ->required()
+                                    ->maxLength(255)
+                                    ->unique(ignoreRecord: true),
+
                                 TextInput::make($field('title'))
                                     ->label(
                                         $translatedLabel(
