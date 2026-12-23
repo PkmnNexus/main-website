@@ -76,6 +76,14 @@ class PokemonTcgCard extends Model
         return $this->hasMany(PokemonTcgCardPrice::class, 'card_id');
     }
 
+    /**
+     * Get all user collections containing this card.
+     */
+    public function userCollections(): HasMany
+    {
+        return $this->hasMany(PokemonTcgUserCollection::class, 'card_id');
+    }
+
     protected function displayName(): Attribute
     {
         return Attribute::get(

@@ -206,6 +206,14 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser, Fila
         return $this->hasMany(CommentReport::class, 'reviewed_by');
     }
 
+    /**
+     * Get all Pokémon TCG collection entries owned by the user.
+     */
+    public function pokemonTcgCollections(): HasMany
+    {
+        return $this->hasMany(PokemonTcgUserCollection::class, 'user_id');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Helpers

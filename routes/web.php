@@ -56,6 +56,16 @@ $registerAccountRoutes = function (string $locale, bool $localized = true) {
         Route::view('/' . ($accountRoutes['edit-profile'] ?? 'account/profile/edit'), 'frontend.user.edit-profile')
             ->name('account.profile.edit' . $nameSuffix);
 
+        Route::view(
+            '/' . ($accountRoutes['collection-overview'] ?? 'account/collection/overview'),
+            'frontend.collection.overview'
+        )->name('account.collection.overview' . $nameSuffix);
+
+        Route::view(
+            '/' . ($accountRoutes['collection-add'] ?? 'account/collection/add'),
+            'frontend.collection.add'
+        )->name('account.collection.add' . $nameSuffix);
+
     });
 
 };

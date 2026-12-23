@@ -25,5 +25,6 @@ return [
         'member_login' => env('FEATURE_MEMBER_LOGIN', false),
         'registration' => env('FEATURE_REGISTRATION', false),
         'comment' => env('FEATURE_COMMENTS', false),
+        'collection' => env('FEATURE_COLLECTION', false),
     ]
 ];

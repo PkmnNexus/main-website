@@ -26,6 +26,7 @@ class PokemonTcgSet extends Model
         'api_card_count_total',
         'api_card_count_official',
         'name',
+        'is_collection_enabled',
         'logo_asset_id',
         'symbol_asset_id',
     ];
@@ -40,6 +41,7 @@ class PokemonTcgSet extends Model
     {
         return [
             'api_release_date' => 'date',
+            'is_collection_enabled' => 'boolean',
         ];
     }
 

@@ -489,4 +489,5 @@ return [
     'video_script_translate_confirmation' => 'The current script content will be translated into English and replaced. Make sure your Dutch source text is complete.',
     'video_script_enter_content_first' => 'Please enter the Dutch script content first.',
     'video_script_download_pdf' => 'Download PDF',
+    'collection_enabled' => 'Enable in collection',
 ];

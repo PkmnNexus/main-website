@@ -7,6 +7,7 @@ use App\Models\PokemonTcgSeries;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -25,6 +26,9 @@ class PokemonTcgSetForm
                             ->searchable()
                             ->preload()
                             ->required(),
+
+                        Toggle::make('is_collection_enabled')
+                            ->label(__('admin.collection_enabled')),
 
                         TextInput::make('name')
                             ->label(__('admin.name'))

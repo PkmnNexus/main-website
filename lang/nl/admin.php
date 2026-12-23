@@ -490,4 +490,5 @@ return [
     'video_script_translate_confirmation' => 'De huidige scriptinhoud wordt vertaald naar Engels en vervangen. Controleer of je Nederlandse tekst volledig is.',
     'video_script_enter_content_first' => 'Voer eerst de Nederlandse scriptinhoud in.',
     'video_script_download_pdf' => 'Download PDF',
+    'collection_enabled' => 'Beschikbaar in collectie',
 ];
